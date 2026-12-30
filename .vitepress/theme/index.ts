@@ -1,5 +1,5 @@
-import { h } from 'vue'
-import type { Theme } from 'vitepress'
+import { h, watch } from 'vue'
+import { inBrowser, useData, type Theme } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
 import './tailwind.css'
 import './pages.css'
@@ -19,6 +19,13 @@ import NotFound from './components/NotFound.vue'
 
 export default {
   extends: DefaultTheme,
+  setup() {
+    if (!inBrowser) return
+    const { frontmatter } = useData()
+    watch(() => frontmatter.value.movedTo, target => {
+      if (target) location.replace(target + location.search + location.hash)
+    }, { immediate: true })
+  },
   Layout: () =>
     h(DefaultTheme.Layout, null, {
       'layout-top': () => h(ReadingProgress),

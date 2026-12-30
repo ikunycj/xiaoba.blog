@@ -320,7 +320,7 @@ export default defineConfigWithTheme<ThemeConfig>({
     if (relativePath === '404.md') return
 
     const path = publicPagePath(relativePath)
-    const url = canonicalUrl(path === 'home' ? '' : path)
+    const url = frontmatter.movedTo ?? canonicalUrl(path === 'home' ? '' : path)
     const fileName = basename(filePath, '.md')
     const title = pageData.title || (fileName === 'index' ? basename(dirname(filePath)) : fileName)
     const description = pageData.description || SITE_DESCRIPTION
@@ -334,6 +334,7 @@ export default defineConfigWithTheme<ThemeConfig>({
       ['meta', { name: 'twitter:description', content: description }],
       ...(frontmatter.head || []),
     ]
+    if (frontmatter.movedTo) head.push(['meta', { name: 'robots', content: 'noindex' }])
     if (path === '') {
       head.push(['script', { type: 'application/ld+json' }, JSON.stringify({
         '@context': 'https://schema.org',
@@ -409,7 +410,8 @@ export default defineConfigWithTheme<ThemeConfig>({
         text: '知识库',
         activeMatch: '^/(?:note|ai|fullstack)(?:/|$)',
         items: [
-          { text: '知识库总览', link: '/note/' },
+          { text: '小八AI · 学习路线', link: 'https://ai.xiaoba.blog/roadmap/' },
+          { text: '博客笔记', link: '/note/' },
           { text: 'AI 应用开发', link: '/ai/' },
           { text: '全栈开发', link: '/fullstack/' },
         ],

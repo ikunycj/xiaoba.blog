@@ -151,27 +151,27 @@ const featuredGroups = [
       {
         title: 'Agent 是什么？',
         description: '从基本概念和常见组件开始，认识智能体的工作方式',
-        url: '/note/AI/Agent/Agent是什么？',
+        url: 'https://ai.xiaoba.blog/agent/introduction',
       },
       {
         title: 'Prompt 工程',
         description: '从设计原则到常见模式，建立可复用的提示词方法',
-        url: '/note/AI/Agent/Prompt/Prompt工程',
+        url: 'https://ai.xiaoba.blog/agent/prompt',
       },
       {
         title: 'RAG：从检索原理到工程评估',
         description: '串起分块、索引、检索、生成与评估的完整链路',
-        url: '/note/AI/Agent/RAG/RAG',
+        url: 'https://ai.xiaoba.blog/agent/rag',
       },
       {
         title: 'Memory 系统怎么设计？',
         description: '理解记忆分层、写入、召回与更新策略',
-        url: '/note/AI/Agent/Memory/Memory 系统怎么设计？',
+        url: 'https://ai.xiaoba.blog/agent/memory',
       },
       {
         title: 'Building Effective Agents 解读',
         description: '阅读 Anthropic 的实践建议，理解 Agent 开发中的工程取舍',
-        url: '/note/AI/AI 文章解读/Building effective agents',
+        url: 'https://ai.xiaoba.blog/agent/effective-agents',
       },
     ],
   },
@@ -184,12 +184,12 @@ const featuredGroups = [
       {
         title: '计算机网络八股',
         description: '梳理 HTTP、TCP/IP 等面试与实战绕不开的网络基础',
-        url: '/note/面经/HTTP/计网八股',
+        url: 'https://ai.xiaoba.blog/interview/network',
       },
       {
         title: '算法复杂度',
         description: '理解时间与空间复杂度，学会分析算法的效率',
-        url: '/note/计算机知识/数据结构与算法/数据结构/1.算法基础/2.算法复杂度',
+        url: 'https://ai.xiaoba.blog/algorithm/complexity',
       },
       {
         title: 'Redis 概念与安装',
@@ -207,22 +207,22 @@ const featuredGroups = [
       {
         title: 'JavaScript 基础',
         description: '前端语言的地基，从语法、数据类型到常用特性',
-        url: '/note/面经/JS/1.js八股%28基础%29',
+        url: 'https://ai.xiaoba.blog/interview/js-basics',
       },
       {
         title: 'React Hooks',
         description: '理解函数式组件中的状态、副作用与逻辑复用',
-        url: '/note/面经/React/7.Hooks',
+        url: 'https://ai.xiaoba.blog/interview/react-hooks',
       },
       {
         title: 'Vue 基础',
         description: '从模板语法和响应式数据开始，逐步认识 Vue',
-        url: '/note/面经/Vue/1.Vue基础',
+        url: 'https://ai.xiaoba.blog/interview/vue',
       },
       {
         title: 'Node.js 基础',
         description: '从运行环境、模块机制开始了解 JavaScript 服务端开发',
-        url: '/note/软件工程/服务端/Node.js/Node.js',
+        url: 'https://ai.xiaoba.blog/fullstack/node',
       },
     ],
   },
