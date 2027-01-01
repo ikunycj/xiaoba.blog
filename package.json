@@ -3,7 +3,7 @@
   "scripts": {
     "blog:index": "node scripts/generate-blog-index.mjs",
     "i": "npm install",
-    "docs:dev": "npm run blog:index && vitepress dev --port 5174",
+    "docs:dev": "npm run blog:index && vitepress dev --port 6001",
     "docs:build": "npm run blog:index && vitepress build",
     "docs:preview": "vitepress preview --port 4174",
     "images:prepare": "node scripts/prepare-images.mjs",
@@ -27,6 +27,7 @@
     "vue": "^3.5.40"
   },
   "dependencies": {
+    "@iconify-icons/lucide": "^2.0.47",
     "@iconify/vue": "^4.3.0"
   }
 }

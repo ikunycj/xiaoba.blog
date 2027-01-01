@@ -1,62 +1,54 @@
 <template>
   <main class="home">
-    <header class="hero">
-      <div class="hero-inner">
-        <div class="hero-copy">
-          <h1>欢迎来到小八博客</h1>
-          <nav class="hero-actions" aria-label="主要入口">
-            <a class="hero-primary" :href="withBase('/blog/')">
-              阅读文章 <span aria-hidden="true">→</span>
-            </a>
-            <a class="hero-secondary" href="#topics">
-              探索学习路线 <span aria-hidden="true">↓</span>
-            </a>
-          </nav>
-        </div>
-        <div class="hero-visual">
-          <img
-            :src="withBase('/xiaoba/home-coding-desk.webp')"
-            alt="小八坐在窗前用笔记本电脑写代码"
-            width="1729"
-            height="910"
-            fetchpriority="high"
-          />
-        </div>
-      </div>
-    </header>
+    <HomeHero />
 
-    <div class="shell body">
+    <div class="shell">
       <div class="discovery">
-        <section class="block recent-block" aria-labelledby="recent">
-          <div class="section-heading">
-            <h2 id="recent">最新文章</h2>
-            <a class="more" :href="withBase('/blog/')">全部文章 <span aria-hidden="true">→</span></a>
+        <section aria-labelledby="recent">
+          <div class="heading">
+            <h2 id="recent">
+              <img :src="withBase('/xiaoba/meadow/notes.webp')" alt="" width="54" height="54" />
+              <span>最近写下</span>
+            </h2>
+            <a class="more" :href="withBase('/blog/')">
+              全部文章 <Icon :icon="arrowRight" aria-hidden="true" />
+            </a>
           </div>
-          <ul v-if="recentPosts.length" class="recent-list">
-            <li v-for="post in recentPosts" :key="post.url">
-              <a class="recent-entry" :href="withBase(post.url)">
-                <span>{{ post.title }}</span>
+          <ul v-if="recentPosts.length">
+            <li v-for="(post, index) in recentPosts" :key="post.url">
+              <a class="post" :href="withBase(post.url)">
+                <img :src="withBase(`/xiaoba/meadow/${stamps[index]}.webp`)" alt="" width="30" height="30" />
                 <time :datetime="post.dateTime">{{ post.publishedText.replaceAll('/', '.') }}</time>
+                <span class="post-title"><span v-for="(part, i) in post.title.split(/(?<=：)/)" :key="i">{{ part }}</span></span>
+                <Icon :icon="arrowRight" aria-hidden="true" />
               </a>
             </li>
           </ul>
           <p v-else class="empty">还没有发布文章，可以先从下方精选内容开始阅读。</p>
         </section>
 
-        <nav class="block topics-block" aria-labelledby="topics">
-          <div class="section-heading">
-            <h2 id="topics">按主题浏览</h2>
-          </div>
-          <ul class="topics-list">
-            <li v-for="group in featuredGroups" :key="group.id">
-              <a class="topic-entry" :href="withBase(group.url)">
-                <span>{{ group.title }}</span>
-                <span class="topic-arrow" aria-hidden="true">→</span>
+        <nav class="neighbors" aria-labelledby="neighbors">
+          <h2 id="neighbors">
+            <img :src="withBase('/xiaoba/meadow/sign.webp')" alt="" width="60" height="60" />
+            <span>隔壁小屋</span>
+          </h2>
+          <ul>
+            <li v-for="site in neighbors" :key="site.domain">
+              <a class="neighbor" :href="'https://' + site.domain + '/'" target="_blank" rel="noopener noreferrer">
+                <img :src="withBase(`/xiaoba/meadow/${site.image}.webp`)" alt="" width="66" height="66" />
+                <span>{{ site.title }}<small>{{ site.domain }}</small></span>
+                <Icon :icon="arrowUpRight" aria-hidden="true" />
+                <span class="sr-only">（在新标签页打开）</span>
               </a>
             </li>
           </ul>
         </nav>
       </div>
+
+      <nav class="topics" aria-labelledby="topics">
+        <h2 id="topics">按主题浏览</h2>
+        <a v-for="group in featuredGroups" :key="group.id" :href="withBase(group.url)">{{ group.title }}</a>
+      </nav>
 
       <section class="block projects-block" aria-labelledby="projects">
         <div class="section-heading">
@@ -124,9 +116,18 @@
 
 <script setup lang="ts">
 import { withBase } from 'vitepress'
+import { Icon } from '@iconify/vue'
+import arrowRight from '@iconify-icons/lucide/arrow-right'
+import arrowUpRight from '@iconify-icons/lucide/arrow-up-right'
+import HomeHero from './Components/HomeHero.vue'
 import { data } from './home.data'
 
 const { recentPosts } = data
+const stamps = ['flower', 'star', 'laptop']
+const neighbors = [
+  { title: 'AI 开发笔记', domain: 'ai.xiaoba.blog', image: 'house-blue' },
+  { title: 'Agent 教室', domain: 'agent.xiaoba.blog', image: 'house-pink' },
+]
 
 const coreProjects = [
   {
@@ -254,246 +255,216 @@ const featuredGroups = [
 
 <style scoped>
 .home {
-  --home-gutter: max(clamp(1.25rem, 3.65vw, 4rem), (100vw - 85rem) / 2);
-  --home-hero-surface: #f0faff;
-  --home-hero-ink: #153346;
-  --home-rule: #c5e0ec;
-  --home-link: var(--primary-700);
-  min-height: 100svh;
-  color: var(--text-primary);
-  font-family: var(--xb-body-font);
+  --ink: #402b30;
+  --muted: #796366;
+  --home-rule: #dcd3cd;
+  --home-link: #116487;
+  --marker-blue: #c5effd;
+  --marker-yellow: #ffe087;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --hand: 'Chalkboard SE', 'Arial Rounded MT Bold', var(--xb-body-font);
+  background: var(--surface-raised);
+  color: var(--ink);
 }
 
 .dark .home {
-  --home-hero-surface: oklch(27% 0.028 239);
-  --home-hero-ink: var(--text-primary);
-  --home-rule: var(--border-subtle);
-  --home-link: var(--primary-400);
+  --ink: #fff5e8;
+  --muted: #c7bfbe;
+  --home-rule: #525665;
+  --home-link: #98dcff;
+  --marker-blue: #225875;
+  --marker-yellow: #715329;
 }
 
 .shell {
-  width: calc(100% - 2 * var(--home-gutter));
+  width: min(100% - 2 * var(--gutter), 73.5rem);
   margin-inline: auto;
-}
-
-.hero {
-  background: var(--home-hero-surface);
-}
-
-.hero-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 43fr) minmax(0, 57fr);
-  max-width: 96rem;
-  min-height: clamp(22rem, 35vw, 33rem);
-  margin-inline: auto;
-}
-
-.hero-copy {
-  align-self: center;
-  padding: var(--space-7) var(--space-4) var(--space-7) min(var(--home-gutter), 5.5rem);
-}
-
-.hero-copy h1 {
-  color: var(--home-hero-ink);
-  font-size: clamp(3rem, 5.35vw, 5.25rem);
-  font-weight: 800;
-  line-height: 1.13;
-  text-wrap: balance;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2) var(--space-5);
-  margin-top: var(--space-5);
-}
-
-.hero-actions a {
-  display: inline-flex;
-  min-height: 48px;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: 1rem;
-  font-weight: 700;
-}
-
-.hero-actions .hero-primary {
-  padding-inline: var(--space-5);
-  border-radius: var(--radius-sm);
-  background: var(--primary-700);
-  color: white;
-}
-
-.hero-actions .hero-primary:hover {
-  background: var(--primary-800);
-  text-decoration: none;
-}
-
-.dark .hero-actions .hero-primary {
-  background: var(--primary-300);
-  color: var(--surface-raised);
-}
-
-.dark .hero-actions .hero-primary:hover {
-  background: var(--primary-200);
-}
-
-.hero-visual {
-  position: relative;
-  clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%);
-}
-
-.hero-visual img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.dark .hero-visual img {
-  filter: brightness(0.8) saturate(0.85);
-}
-
-.body {
-  padding-top: var(--space-7);
-  padding-bottom: var(--space-10);
+  padding: clamp(1.75rem, 3vw, 3rem) 0 5rem;
 }
 
 .discovery {
   display: grid;
-  grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr);
-  gap: clamp(1.5rem, 3vw, 3rem);
+  grid-template-columns: minmax(0, 2.1fr) minmax(17.5rem, 1fr);
+  gap: clamp(1.75rem, 3.8vw, 3.5rem);
 }
 
-.body > .block {
-  margin-top: var(--space-8);
+.neighbors {
+  padding-left: clamp(1.75rem, 3.8vw, 3.5rem);
+  border-left: 2px dashed var(--home-rule);
 }
 
+.heading,
+.discovery h2,
 .section-heading,
 .topic-heading {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-4);
-}
-
-.section-heading {
-  min-height: 44px;
-  margin-bottom: var(--space-3);
-  padding-bottom: var(--space-2);
-  border-bottom: 1px solid var(--home-rule);
-}
-
-.block h2,
-.block h3 {
-  margin: 0;
-  font-weight: 700;
-  line-height: 1.5;
-  scroll-margin-top: calc(var(--vp-nav-height) + var(--space-5));
-}
-
-.block h2 {
-  font-size: clamp(1.5rem, 2.1vw, 2rem);
-}
-
-.block h3 {
-  font-size: 1.0625rem;
-}
-
-.discovery .section-heading {
   align-items: center;
-  margin-bottom: 0;
-  padding-bottom: var(--space-3);
 }
 
-.topics-block {
-  padding-inline-start: clamp(1.5rem, 3vw, 3rem);
-  border-inline-start: 1px solid var(--home-rule);
-}
-
-.topics-block .section-heading {
-  border-bottom: 0;
-}
-
-.projects-block .directory-list {
-  padding: var(--space-3) var(--space-5) var(--space-3) var(--space-7);
-  border-radius: var(--radius-sm);
-  background: var(--home-hero-surface);
-}
-
-.topic-group {
-  margin-top: var(--space-4);
-}
-
-.topic-group + .topic-group {
-  margin-top: var(--space-5);
-}
-
+.heading,
+.section-heading,
 .topic-heading {
-  min-height: 44px;
-}
-
-.home a {
-  color: var(--home-link);
-  text-decoration: none;
-  text-underline-offset: 4px;
-}
-
-.home a:hover {
-  text-decoration: underline;
-}
-
-.recent-list,
-.topics-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.recent-list li,
-.topics-list li {
-  border-bottom: 1px solid var(--home-rule);
-}
-
-.home .recent-entry,
-.home .topic-entry {
-  display: flex;
-  align-items: baseline;
   justify-content: space-between;
-  min-height: 44px;
-  gap: var(--space-3);
-  color: var(--text-primary);
+  gap: 1rem;
+}
+
+.discovery h2 {
+  height: 48px;
+  font-size: 1.8125rem;
+  font-weight: 800;
+  gap: .5rem;
+}
+
+.discovery h2 img {
+  width: 3.375rem;
+  margin-left: -.25rem;
+}
+
+.discovery h2 span {
+  position: relative;
+  isolation: isolate;
+}
+
+.discovery h2 span::before {
+  position: absolute;
+  z-index: -1;
+  inset: auto -3px 12%;
+  height: .38em;
+  border-radius: 8px;
+  background: var(--marker-blue);
+  content: '';
+  transform: rotate(-1deg);
+}
+
+.neighbors h2 span::before {
+  background: var(--marker-yellow);
+}
+
+.discovery ul {
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0 0;
+}
+
+.discovery .neighbors ul {
+  margin-top: .75rem;
+}
+
+.discovery li + li {
+  border-top: 2px dashed var(--home-rule);
+}
+
+.post,
+.neighbor {
+  display: grid;
+  align-items: center;
+  gap: 1.25rem;
   line-height: 1.5;
-}
-
-.home .recent-entry {
-  padding-block: var(--space-4);
-  font-size: clamp(1rem, 1.35vw, 1.1875rem);
   font-weight: 650;
-}
-
-.recent-entry > span,
-.topic-entry > span:first-child {
+  font-size: 1.25rem;
   overflow-wrap: anywhere;
 }
 
-.recent-entry time {
-  flex: none;
-  color: var(--text-secondary);
-  font-size: 0.875rem;
-  font-weight: 400;
+.post {
+  grid-template-columns: 2rem 7.625rem 1fr 1.5rem;
+  min-height: 4.8125rem;
+  padding-block: .875rem;
+}
+
+.neighbor {
+  grid-template-columns: 4.125rem 1fr 1.5rem;
+  min-height: 6.5rem;
+  gap: 1rem;
+}
+
+.post time,
+.neighbor small {
+  display: block;
+  font-family: var(--hand);
+  font-size: 1rem;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
+  color: var(--muted);
 }
 
-.home .topic-entry {
-  padding-block: var(--space-3);
-  font-size: clamp(1rem, 1.25vw, 1.125rem);
+.discovery .more {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 600;
 }
 
-.topic-arrow {
+.discovery svg {
+  font-size: 1.5rem;
+}
+
+.discovery a:hover,
+.discovery a:focus-visible {
   color: var(--home-link);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .discovery svg,
+  .neighbor img {
+    transition: transform 180ms ease-out;
+  }
+
+  .post:hover svg,
+  .more:hover svg {
+    transform: translateX(4px);
+  }
+
+  .neighbor:hover img {
+    transform: rotate(-5deg);
+  }
+}
+
+.topics,
+.block {
+  margin-top: 3.5rem;
+}
+
+.topics {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 2rem;
+  border-block: 2px dashed var(--home-rule);
+  padding-block: 1rem;
+}
+
+.topics a,
+.block a {
+  color: var(--home-link);
+  text-underline-offset: 4px;
+}
+
+.topics a {
+  line-height: 44px;
+  font-weight: 600;
+}
+
+.topics a:hover,
+.block a:hover {
+  text-decoration: underline;
+}
+
+.topics h2,
+.block h2 {
+  font-size: 1.375rem;
+  font-weight: 750;
+}
+
+.section-heading {
+  margin-bottom: 1rem;
+}
+
+.topic-group + .topic-group {
+  margin-top: 1.5rem;
+}
+
+.topic-heading h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
 }
 
 .directory-list {
@@ -508,7 +479,7 @@ const featuredGroups = [
 }
 
 .directory-list li::marker {
-  color: var(--text-tertiary);
+  color: var(--muted);
   font-size: 0.75em;
 }
 
@@ -534,7 +505,7 @@ const featuredGroups = [
   display: block;
   min-width: 0;
   overflow: hidden;
-  color: var(--text-secondary);
+  color: var(--muted);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -563,7 +534,7 @@ const featuredGroups = [
 
 .prose {
   max-width: 76ch;
-  color: var(--text-secondary);
+  color: var(--muted);
   font-size: 1rem;
   line-height: 1.9;
 }
@@ -593,7 +564,7 @@ const featuredGroups = [
 
 .empty {
   margin: var(--space-3) 0;
-  color: var(--text-secondary);
+  color: var(--muted);
 }
 
 .home a:focus-visible {
@@ -602,77 +573,47 @@ const featuredGroups = [
   border-radius: 4px;
 }
 
-@media (min-width: 768px) and (max-width: 1023px) {
-  .hero-copy {
-    padding-block: var(--space-6);
+
+@media (min-width: 900px) and (max-width: 1100px) {
+  .post {
+    grid-template-columns: 2rem 6.5rem 1fr 1.375rem;
+    gap: .625rem;
   }
 
-  .hero-copy h1 {
-    font-size: clamp(2.5rem, 5vw, 3.25rem);
+  .neighbor {
+    gap: .5rem;
+    grid-template-columns: 3rem 1fr 1.375rem;
   }
 
-  .hero-visual {
-    align-self: center;
-    aspect-ratio: 1729 / 910;
-    margin-inline-end: var(--home-gutter);
-    overflow: hidden;
-    border-radius: var(--radius-sm);
-    clip-path: none;
+  .post,
+  .neighbor {
+    font-size: 1.125rem;
+  }
+
+  .neighbor small {
+    font-size: .875rem;
   }
 }
 
-@media (max-width: 767px) {
-  .hero-inner,
+@media (max-width: 899px) {
   .discovery {
     grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
   }
 
-  .hero-inner {
-    min-height: 0;
+  .neighbors {
+    padding-left: 0;
+    border-left: 0;
   }
 
-  .hero-copy {
-    padding: var(--space-6) var(--home-gutter) var(--space-5);
-  }
-
-  .hero-copy h1 {
-    font-size: clamp(2.25rem, 8.5vw, 3.25rem);
-  }
-
-  .hero-actions {
-    margin-top: var(--space-4);
-  }
-
-  .hero-visual {
-    aspect-ratio: 1729 / 910;
-    clip-path: none;
-  }
-
-  .body {
-    padding-top: var(--space-5);
-  }
-
-  .discovery {
-    gap: var(--space-6);
-  }
-
-  .topics-block {
-    padding-inline-start: 0;
-    border-inline-start: 0;
-  }
-
-  .topics-block .section-heading {
-    border-bottom: 1px solid var(--home-rule);
-  }
-
-  .body > .block {
-    margin-top: var(--space-6);
-  }
-
-  .home .recent-entry {
+  .neighbors ul {
     display: grid;
-    gap: var(--space-1);
-    padding-block: var(--space-3);
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2rem;
+  }
+
+  .neighbors li + li {
+    border: 0;
   }
 
   .directory-line {
@@ -683,20 +624,89 @@ const featuredGroups = [
     content: none;
   }
 
-  .directory-line .post-summary {
-    font-size: 0.9375rem;
-  }
-
   .directory-list li {
-    padding-bottom: var(--space-2);
+    padding-bottom: .5rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .shell {
+    padding-top: .875rem;
   }
 
-  .projects-block .directory-list {
-    padding-inline: var(--space-6) var(--space-4);
+  .discovery h2 {
+    font-size: 1.375rem;
+    gap: .375rem;
   }
 
-  .projects-block .directory-list li:last-child {
-    padding-bottom: 0;
+  .discovery h2 img {
+    width: 42px;
+  }
+
+  .discovery .more {
+    font-size: .875rem;
+  }
+
+  .discovery svg {
+    font-size: 1.25rem;
+  }
+
+  .discovery ul,
+  .discovery .neighbors ul {
+    display: block;
+    margin-top: 0;
+  }
+
+  .discovery li + li {
+    border-top: 2px dashed var(--home-rule);
+  }
+
+  .post,
+  .neighbor {
+    min-height: 4.625rem;
+    gap: .25rem .875rem;
+    font-size: 1.0625rem;
+  }
+
+  .post {
+    grid-template-columns: 1fr 1.25rem;
+    padding: .6875rem 0;
+  }
+
+  .post img {
+    display: none;
+  }
+
+  .post time {
+    grid-area: 2 / 1;
+  }
+
+  .post svg {
+    grid-area: 1 / 2 / 3;
+  }
+
+  .post-title span {
+    display: inline-block;
+    max-width: 100%;
+    text-wrap: balance;
+  }
+
+  .neighbor {
+    grid-template-columns: 3.125rem 1fr 1.25rem;
+  }
+
+  .post time,
+  .neighbor small {
+    font-size: .875rem;
+  }
+
+  .topics h2 {
+    flex-basis: 100%;
+  }
+
+  .topics,
+  .block {
+    margin-top: 2.25rem;
   }
 }
 </style>

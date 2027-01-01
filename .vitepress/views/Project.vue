@@ -1,45 +1,23 @@
 <template>
-  <section class="project-page">
-    <header class="project-intro">
-      <div class="project-intro__copy">
-        <p class="project-kicker">
-          <Icon icon="lucide:folder-kanban" aria-hidden="true" />
-          项目记录
-        </p>
-        <h1>项目</h1>
-        <p class="project-lead">教学实践、开源贡献和技术探索的项目合集。</p>
-
-        <nav class="project-actions" aria-label="项目页快捷入口">
-          <a class="project-action project-action--primary" :href="profileUrl" target="_blank" rel="noopener noreferrer">
-            <Icon icon="lucide:github" aria-hidden="true" />
-            GitHub 主页
-            <Icon icon="lucide:arrow-up-right" aria-hidden="true" />
-          </a>
-          <a class="project-action" :href="toPath('/blog')">
-            <Icon icon="lucide:book-open" aria-hidden="true" />
-            读博客文章
-          </a>
-        </nav>
-      </div>
-
-      <aside class="project-snapshot" aria-label="项目数据快照">
-        <p class="project-snapshot__label">数据快照 · {{ snapshotDate }}</p>
-        <dl class="project-snapshot__list">
-          <div>
-            <dt>置顶仓库</dt>
-            <dd>{{ projects.length }}</dd>
-          </div>
-          <div>
-            <dt>累计 Stars</dt>
-            <dd>{{ totalStars }}</dd>
-          </div>
-          <div>
-            <dt>最近更新</dt>
-            <dd>{{ latestUpdatedText }}</dd>
-          </div>
-        </dl>
-      </aside>
-    </header>
+  <ChapterHero chapter="projects" />
+  <section class="project-page" aria-labelledby="projects-title">
+    <aside class="project-snapshot" aria-label="项目数据快照">
+      <p class="project-snapshot__label">数据快照 · {{ snapshotDate }}</p>
+      <dl class="project-snapshot__list">
+        <div>
+          <dt>置顶仓库</dt>
+          <dd>{{ projects.length }}</dd>
+        </div>
+        <div>
+          <dt>累计 Stars</dt>
+          <dd>{{ totalStars }}</dd>
+        </div>
+        <div>
+          <dt>最近更新</dt>
+          <dd>{{ latestUpdatedText }}</dd>
+        </div>
+      </dl>
+    </aside>
 
     <div class="project-list" aria-label="项目列表">
       <article
@@ -121,17 +99,13 @@
       </article>
     </div>
 
-    <p class="project-footnote">
-      <Icon icon="lucide:info" aria-hidden="true" />
-      统计来自仓库页面的手动快照；想看最新提交和 issue，请以 GitHub 为准。
-    </p>
   </section>
 </template>
 
 <script lang="ts" setup>
 import { computed } from 'vue'
 import { Icon } from '@iconify/vue'
-import { withBase } from 'vitepress'
+import ChapterHero from './Components/ChapterHero.vue'
 
 type Project = {
   name: string
@@ -147,7 +121,6 @@ type Project = {
   icon: string
 }
 
-const profileUrl = 'https://github.com/ikunycj'
 const snapshotDate = '2026-05-02'
 
 const projects: Project[] = [
@@ -163,42 +136,6 @@ const projects: Project[] = [
     forks: 0,
     updatedAt: '2026-05-02T01:21:30Z',
     icon: 'lucide:book-open-check',
-  },
-  {
-    name: 'actionAgent',
-    badge: '研发中',
-    stack: 'TypeScript',
-    description: '面向自动化任务执行的 Agent 项目。',
-    highlight: '探索工作流编排、工具调用与可观测性，先把智能体架构拆成可以逐步验证的小块。',
-    repoUrl: 'https://github.com/ikunycj/actionAgent',
-    stars: 1,
-    forks: 0,
-    updatedAt: '2026-04-15T10:30:00Z',
-    icon: 'lucide:bot',
-  },
-  {
-    name: 'auto-commit',
-    badge: '工具实验',
-    stack: 'Automation',
-    description: '每日自动 commit 的轻量实验，用来熟悉 GitHub Actions。',
-    highlight: '一个有点顽皮的自动化样本：把重复动作变成可观察、可复盘的流程。',
-    repoUrl: 'https://github.com/ikunycj/auto-commit',
-    stars: 21,
-    forks: 21,
-    updatedAt: '2026-03-17T02:06:36Z',
-    icon: 'lucide:repeat-2',
-  },
-  {
-    name: 'docscode',
-    badge: '方法论',
-    stack: 'Markdown',
-    description: '关于文档驱动开发、测试驱动开发和 Vibe Coding 的实践记录。',
-    highlight: '先把问题写清楚，再让代码跟上；把文档从说明书变成真正的研发入口。',
-    repoUrl: 'https://github.com/ikunycj/docscode',
-    stars: 1,
-    forks: 0,
-    updatedAt: '2026-03-14T14:32:41Z',
-    icon: 'lucide:file-text',
   },
 ]
 
@@ -217,10 +154,6 @@ function formatDate(value: string | number): string {
     month: '2-digit',
     day: '2-digit',
   })
-}
-
-function toPath(path: string): string {
-  return withBase(encodeURI(path))
 }
 </script>
 
@@ -244,102 +177,11 @@ function toPath(path: string): string {
   color: var(--project-ink);
 }
 
-.project-intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(210px, 0.32fr);
-  gap: 64px;
-  align-items: end;
-  padding: 0 0 2.25rem;
-  border-bottom: 1px solid var(--project-border);
+.dark .project-page {
+  --project-blue-deep: var(--primary-400);
+  --project-soft: var(--surface-soft);
 }
 
-.project-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.42rem;
-  margin: 0 0 0.9rem;
-  color: var(--project-blue-deep);
-  font-size: 0.875rem;
-  font-weight: 700;
-  letter-spacing: 0;
-}
-
-.project-kicker :deep(svg) {
-  width: 1rem;
-  height: 1rem;
-  color: var(--project-blush);
-}
-
-.project-intro h1 {
-  margin: 0;
-  color: var(--project-blue-deep);
-  font-size: 36px;
-  line-height: 1.14;
-  letter-spacing: 0;
-}
-
-.project-lead {
-  max-width: 48rem;
-  margin: 1rem 0 0;
-  color: var(--project-muted);
-  font-size: 1rem;
-  line-height: 1.8;
-}
-
-.project-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-  margin-top: 1.35rem;
-}
-
-.project-action {
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-  gap: 0.45rem;
-  border: 1px solid var(--project-border);
-  border-radius: 6px;
-  padding: 0.62rem 0.78rem;
-  color: var(--project-blue-deep);
-  background: var(--project-paper);
-  font-size: 0.875rem;
-  font-weight: 700;
-  text-decoration: none;
-  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
-}
-
-.project-action :deep(svg) {
-  width: 1rem;
-  height: 1rem;
-}
-
-.project-action :deep(svg:last-child) {
-  width: 0.85rem;
-  height: 0.85rem;
-}
-
-.project-action:hover,
-.project-action:focus-visible {
-  border-color: var(--project-blue);
-  background: var(--project-soft);
-  color: var(--project-blue-deep);
-}
-
-.project-action--primary {
-  border-color: var(--project-blue);
-  color: #ffffff;
-  background: var(--project-blue);
-}
-
-.project-action--primary:hover,
-.project-action--primary:focus-visible {
-  border-color: var(--project-blue-deep);
-  color: #ffffff;
-  background: var(--project-blue-deep);
-}
-
-.project-action:focus-visible,
 .project-open:focus-visible,
 .project-item h2 a:focus-visible,
 .project-text-link:focus-visible {
@@ -347,39 +189,30 @@ function toPath(path: string): string {
   outline-offset: 3px;
 }
 
+.project-snapshot,
+.project-snapshot__list,
+.project-snapshot__list div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+
 .project-snapshot {
-  border: 1px solid color-mix(in srgb, var(--project-blue) 36%, var(--project-border));
-  border-radius: 8px;
-  padding: 1rem 1.05rem;
-  background: color-mix(in srgb, var(--project-soft) 76%, var(--project-blush-soft) 24%);
+  justify-content: space-between;
+  padding-block: 0 20px;
+  border-bottom: 2px dashed var(--project-border);
 }
 
 .project-snapshot__label {
+  color: var(--project-muted);
+  font-size: .875rem;
   margin: 0;
-  color: color-mix(in srgb, var(--project-blue-deep) 74%, var(--project-blush) 26%);
-  font-size: 0.875rem;
-  font-weight: 700;
-  letter-spacing: 0;
 }
 
 .project-snapshot__list {
-  display: grid;
-  gap: 0.8rem;
-  margin: 1rem 0 0;
-}
-
-.project-snapshot__list div {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.75rem;
-  border-bottom: 1px solid color-mix(in srgb, var(--project-blue) 18%, transparent);
-  padding-bottom: 0.55rem;
-}
-
-.project-snapshot__list div:last-child {
-  border-bottom: 0;
-  padding-bottom: 0;
+  column-gap: 24px;
+  margin: 0;
 }
 
 .project-snapshot dt {
@@ -614,40 +447,13 @@ function toPath(path: string): string {
   height: 0.9rem;
 }
 
-.project-footnote {
-  display: flex;
-  gap: 0.45rem;
-  align-items: flex-start;
-  margin: 1.25rem 0 0;
-  color: var(--project-muted);
-  font-size: 0.875rem;
-  line-height: 1.6;
-}
-
-.project-footnote :deep(svg) {
-  flex: 0 0 auto;
-  width: 0.95rem;
-  height: 0.95rem;
-  margin-top: 0.15rem;
-  color: var(--project-blush);
-}
-
 @media (max-width: 720px) {
   .project-page {
     padding: 32px 20px 0;
   }
 
-  .project-intro {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-
-  .project-snapshot {
-    max-width: 26rem;
-  }
-
-  .project-intro h1 {
-    font-size: 30px;
+  .project-snapshot__list {
+    column-gap: 14px;
   }
 
   .project-item,
@@ -675,15 +481,6 @@ function toPath(path: string): string {
     padding-inline: 14px;
   }
 
-  .project-actions,
-  .project-action {
-    width: 100%;
-  }
-
-  .project-action {
-    justify-content: center;
-  }
-
   .project-item__heading {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -694,7 +491,6 @@ function toPath(path: string): string {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project-action,
   .project-open {
     transition: none;
   }

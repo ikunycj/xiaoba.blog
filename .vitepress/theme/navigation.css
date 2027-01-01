@@ -1,0 +1,224 @@
+:root {
+  --vp-nav-height: 90px;
+  --sky-ink: #402b30;
+  --sky-marker: #ffe087;
+  --sky-color: #c0ebfa;
+  --meadow: url('/xiaoba/meadow/field.webp');
+}
+
+html.dark {
+  --sky-ink: #fff5e8;
+  --sky-marker: #715329;
+  --sky-color: #253653;
+  --meadow: url('/xiaoba/meadow/field-night.webp');
+}
+
+/* 让首页与栏目插画延伸到导航下方。其他页面和滚动后的导航共用天空。 */
+.Layout .VPNav {
+  position: fixed;
+  color: var(--sky-ink);
+}
+
+.VPNav .VPNavBar {
+  --vp-nav-bg-color: transparent;
+  --vp-c-text-1: var(--sky-ink);
+  pointer-events: auto;
+}
+
+.VPNavBar::before {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background: var(--sky-color) var(--meadow) center 12% / max(100%, 1200px) auto no-repeat;
+  border-bottom: 1px solid #38577818;
+}
+
+.Layout:is(.xiaoba-home, :has(.chapter-hero)) .VPNavBar.top:not(.screen-open)::before {
+  opacity: 0;
+}
+
+.Layout:is(.xiaoba-home, :has(.chapter-hero)) .VPContent {
+  padding-top: 0;
+}
+
+.Layout .VPLocalNav.empty:not(.has-sidebar),
+.VPNavBar .divider,
+.VPNavBar .VPNavBarExtra,
+.VPNavBar .VPNavBarAppearance::before,
+.VPNavBar .DocSearch-Button-Placeholder,
+.VPNavBar .DocSearch-Button-Keys {
+  display: none;
+}
+
+/* 有侧栏的文档也按视口居中，避免跨页面时导航横跳。 */
+.VPNavBar .wrapper {
+  padding: 0;
+}
+
+.VPNavBar .wrapper > .container {
+  position: relative;
+  width: min(85%, 80rem);
+  max-width: none;
+  align-items: center;
+}
+
+.VPNavBar .wrapper .container > .title,
+.VPNavBar .wrapper .container > .content,
+.VPNavBar .wrapper .container > .content > .content-body {
+  position: static;
+  width: auto;
+  height: var(--vp-nav-height);
+  padding: 0;
+  background: transparent;
+}
+
+.VPNav .VPNavBar .VPNavBarTitle .title {
+  border: 0;
+}
+
+.VPSidebar .curtain {
+  top: calc(-1 * var(--vp-nav-height));
+}
+
+.VPNavBar .VPNavBarTitle .logo {
+  width: 206px;
+  height: 50px;
+  object-fit: contain;
+  margin: 0;
+}
+
+.VPNavBar .VPNavBarMenu {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.VPNavBar .content-body {
+  gap: 16px;
+}
+
+.VPNavBar .VPNavBarSearch {
+  flex: none;
+  padding: 0;
+}
+
+.VPNavBar .DocSearch-Button,
+.VPNavBar .VPSwitchAppearance {
+  display: grid;
+  place-items: center;
+  color: var(--sky-ink);
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.VPNavBar .DocSearch-Button .DocSearch-Search-Icon {
+  width: 26px;
+  height: 26px;
+  color: inherit;
+  margin: 0;
+}
+
+.VPNavBar .VPSwitchAppearance .check {
+  position: static;
+  background: transparent;
+  box-shadow: none;
+}
+
+.VPNavBar .VPSwitchAppearance[aria-checked] .check,
+.VPNavBar .VPSwitchAppearance .icon,
+.VPNavBar .VPSwitchAppearance .icon span {
+  inset: 0;
+  width: 26px;
+  height: 26px;
+  color: var(--sky-ink);
+  transform: none;
+}
+
+.VPNavBar .VPSwitchAppearance .icon .sun {
+  background-color: #ffde75;
+}
+
+.VPNavBar .VPSwitchAppearance[aria-checked="false"] .sun,
+.VPNavBar .VPSwitchAppearance[aria-checked="true"] .moon {
+  opacity: 0;
+}
+
+.VPNavBar .VPSwitchAppearance[aria-checked="false"] .moon,
+.VPNavBar .VPSwitchAppearance[aria-checked="true"] .sun {
+  opacity: 1;
+}
+
+.VPNavBar .DocSearch-Button:hover,
+.VPNavBar .VPSwitchAppearance:hover {
+  background: #ffffff36;
+  border-radius: 8px;
+}
+
+@media (max-width: 1279px) {
+  :root {
+    --vp-nav-height: 72px;
+  }
+
+  .VPNavBar .wrapper > .container {
+    width: 92%;
+  }
+
+  .VPNavBar .VPNavBarTitle .logo {
+    width: 166px;
+  }
+}
+
+@media (min-width: 768px) {
+  .VPNavBar .VPNavBarAppearance {
+    display: flex;
+  }
+}
+
+@media (max-width: 959px) {
+  .Layout:not(.xiaoba-home, :has(.chapter-hero)) {
+    padding-top: var(--vp-nav-height);
+  }
+
+  .Layout .VPLocalNav {
+    top: var(--vp-nav-height);
+  }
+
+  .VPNavBar .content-body {
+    gap: 2px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --vp-nav-height: 68px;
+  }
+
+  .VPNavBar .VPNavBarTitle .logo {
+    width: 156px;
+  }
+
+  .VPNavBar .DocSearch-Button .DocSearch-Search-Icon {
+    width: 21px;
+    height: 21px;
+  }
+
+  .VPNavBar .VPNavBarHamburger .middle {
+    transform: none;
+  }
+}
+
+@media (max-width: 767px) and (min-width: 560px) and (orientation: landscape) {
+  :root {
+    --vp-nav-height: 52px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .VPNavBar::before {
+    transition: opacity 180ms ease-out;
+  }
+}

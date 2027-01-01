@@ -357,7 +357,17 @@ export default defineConfigWithTheme<ThemeConfig>({
   },
 
   themeConfig: {
-    logo: '/xiaoba-logo.png',
+    siteTitle: false,
+    logo: {
+      light: '/xiaoba/meadow/brand.webp',
+      dark: '/xiaoba/meadow/brand-night.webp',
+      alt: '小八博客首页',
+    },
+    darkModeSwitchLabel: '深色模式',
+    lightModeSwitchTitle: '切换到浅色模式',
+    darkModeSwitchTitle: '切换到深色模式',
+    sidebarMenuLabel: '笔记目录',
+    returnToTopLabel: '返回顶部',
     outline: {
       level: 'deep',
       label: '目录',
@@ -399,32 +409,7 @@ export default defineConfigWithTheme<ThemeConfig>({
       darkTheme: 'dark_dimmed',
       loading: 'lazy',
     },
-    nav: [
-      { text: '首页', link: '/' },
-      {
-        text: '博客',
-        link: '/blog/',
-        activeMatch: '^/blog(?:/|$)',
-      },
-      {
-        text: '知识库',
-        activeMatch: '^/(?:note|ai|fullstack)(?:/|$)',
-        items: [
-          { text: '小八AI · 学习路线', link: 'https://ai.xiaoba.blog/roadmap/' },
-          { text: '博客笔记', link: '/note/' },
-          { text: 'AI 应用开发', link: '/ai/' },
-          { text: '全栈开发', link: '/fullstack/' },
-        ],
-      },
-      { text: '项目', link: '/projects', activeMatch: '^/projects(?:/|$)' },
-      {
-        text: '其他',
-        items: [
-          { text: 'GitHub', link: 'https://github.com/ikunycj/xiaoba.blog' },
-          { text: `关于${SITE_NAME}`, link: '/about' },
-        ]
-      },
-    ],
+    nav: [{ component: 'SiteMenu' }],
     sidebar: rewriteSidebarLinks(generateSidebar([
       {
         documentRootPath: '/content/note/AI',

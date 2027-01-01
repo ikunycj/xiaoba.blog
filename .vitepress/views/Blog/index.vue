@@ -1,35 +1,7 @@
 <template>
+  <ChapterHero chapter="blog" />
   <section class="blog-page" aria-labelledby="blog-title">
     <div class="blog-shell">
-      <header class="blog-hero">
-        <div class="hero-copy">
-          <p class="eyebrow">
-            <Icon icon="lucide:book-open-check" aria-hidden="true" />
-            <span>博客</span>
-          </p>
-          <h1 id="blog-title">博客文章</h1>
-          <p class="hero-description">整理好的技术实践、项目复盘和方法记录。</p>
-          <nav class="hero-actions" aria-label="博客入口">
-            <a class="action action--primary" :href="toPath('/')">
-              <Icon icon="lucide:house" aria-hidden="true" />
-              <span>返回首页</span>
-            </a>
-            <a class="action action--secondary" :href="toPath('/note/')">
-              <Icon icon="lucide:notebook-tabs" aria-hidden="true" />
-              <span>浏览笔记</span>
-            </a>
-          </nav>
-        </div>
-
-        <div class="hero-portrait" aria-label="博客状态">
-          <img :src="avatarSrc" alt="小八头像" />
-          <div class="hero-portrait__note">
-            <Icon icon="lucide:calendar-days" aria-hidden="true" />
-            <span>最近更新 {{ latestUpdatedText }}</span>
-          </div>
-        </div>
-      </header>
-
       <div class="blog-content">
         <aside class="blog-sidebar" aria-label="博客筛选与导航">
           <section class="sidebar-section">
@@ -81,7 +53,7 @@
         <main class="blog-results">
           <header class="results-header">
             <div>
-              <p class="eyebrow">文章列表</p>
+              <p class="updated">最近更新 {{ latestUpdatedText }}</p>
               <h2>{{ activeArchiveLabel }}</h2>
             </div>
             <div class="results-meta" role="status" aria-live="polite">
@@ -178,6 +150,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { withBase } from 'vitepress'
 import { Icon } from '@iconify/vue'
+import ChapterHero from '../Components/ChapterHero.vue'
 import GiscusPanel from '../../theme/components/GiscusPanel.vue'
 
 type RecentPost = {
@@ -227,7 +200,6 @@ const copy = {
   unknown: '未知时间',
 } as const
 
-const avatarSrc = withBase('/xiaoba-smile.jpg')
 const manifest = ref<BlogIndexManifest | null>(null)
 const selectedArchiveKey = ref('all')
 const currentPage = ref(1)
@@ -368,7 +340,7 @@ function toPath(path: string): string {
 .blog-page {
   --blog-ink: var(--text-primary);
   --blog-muted: var(--text-secondary);
-  --blog-page: var(--surface);
+  --blog-page: var(--surface-raised);
   --blog-paper: var(--surface-raised);
   --blog-soft: var(--surface-soft);
   --blog-border: var(--border);
@@ -387,63 +359,21 @@ function toPath(path: string): string {
   color: var(--blog-ink);
 }
 
+.dark .blog-page {
+  --blog-blue-deep: var(--primary-400);
+  --blog-blue-soft: var(--surface-soft);
+}
+
 .blog-shell {
   width: min(100% - 3rem, 1200px);
   margin-inline: auto;
   padding: var(--space-8) 0 var(--space-12);
 }
 
-.blog-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: var(--space-7);
-  align-items: center;
-  padding: var(--space-7) var(--space-8);
-  border: 1px solid var(--blog-border-subtle);
-  border-radius: var(--radius-xl);
-  background: linear-gradient(135deg, var(--blog-paper) 0%, var(--blog-blue-soft) 100%);
-  box-shadow: var(--shadow-sm);
-  margin-bottom: var(--space-8);
-}
-
-.hero-copy {
-  min-width: 0;
-}
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin: 0 0 var(--space-3);
-  padding: var(--space-1) var(--space-3);
-  border: 1px solid var(--primary-200);
-  border-radius: var(--radius-full);
-  background: var(--primary-100);
-  color: var(--primary-700);
-  font-size: 0.875rem;
-  font-weight: 650;
-}
-
-.blog-hero h1 {
-  margin: 0 0 var(--space-3);
-  color: var(--blog-ink);
-  font-size: clamp(1.875rem, 4vw, 2.5rem);
-  font-weight: 800;
-  line-height: 1.25;
-}
-
-.hero-description {
-  max-width: 50ch;
-  margin: 0 0 var(--space-5);
+.updated {
   color: var(--blog-muted);
-  font-size: 1.0625rem;
-  line-height: 1.65;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
+  font-size: .875rem;
+  margin: 0 0 var(--space-2);
 }
 
 .action {
@@ -469,19 +399,6 @@ function toPath(path: string): string {
   transform: translateY(0) scale(0.98);
 }
 
-.action--primary {
-  background: var(--blog-blue-deep);
-  border-color: var(--blog-blue-deep);
-  color: white;
-  box-shadow: var(--shadow-xs);
-}
-
-.action--primary:hover {
-  background: var(--primary-800);
-  border-color: var(--primary-800);
-  box-shadow: var(--shadow-sm);
-}
-
 .action--secondary {
   background: var(--blog-paper);
   border-color: var(--blog-border);
@@ -500,37 +417,6 @@ function toPath(path: string): string {
 
 .action:disabled:hover {
   transform: none;
-}
-
-.hero-portrait {
-  display: grid;
-  grid-template-columns: auto;
-  gap: var(--space-3);
-  justify-items: center;
-}
-
-.hero-portrait img {
-  width: 120px;
-  height: 120px;
-  border: 3px solid var(--primary-100);
-  border-radius: var(--radius-xl);
-  object-fit: cover;
-  background: var(--blog-blue-soft);
-  box-shadow: var(--shadow-sm);
-}
-
-.hero-portrait__note {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--blog-border);
-  border-radius: var(--radius-full);
-  background: var(--blog-paper);
-  color: var(--blog-muted);
-  font-size: 0.875rem;
-  font-weight: 600;
-  box-shadow: var(--shadow-xs);
 }
 
 .blog-content {
@@ -690,10 +576,6 @@ function toPath(path: string): string {
   margin-bottom: var(--space-7);
 }
 
-.results-header .eyebrow {
-  margin-bottom: var(--space-2);
-}
-
 .results-header h2 {
   margin: 0;
   color: var(--blog-ink);
@@ -766,7 +648,7 @@ function toPath(path: string): string {
 
 .post-row:nth-child(3n + 2) .post-row__index {
   background: var(--accent-peach-soft);
-  color: var(--blog-yellow);
+  color: var(--blog-mint-ink);
 }
 
 .post-row:nth-child(3n + 3) .post-row__index {
@@ -802,7 +684,7 @@ function toPath(path: string): string {
 
 .post-row:nth-child(3n + 2) .post-label {
   background: var(--accent-peach-soft);
-  color: var(--blog-blue-deep);
+  color: var(--blog-mint-ink);
 }
 
 .post-row:nth-child(3n + 3) .post-label {
@@ -1004,32 +886,6 @@ function toPath(path: string): string {
   .blog-shell {
     width: 100%;
     padding-inline: var(--space-4);
-  }
-
-  .blog-hero {
-    grid-template-columns: 1fr;
-    gap: var(--space-5);
-    padding: var(--space-6);
-  }
-
-  .blog-hero h1 {
-    font-size: 1.75rem;
-  }
-
-  .hero-portrait {
-    justify-items: start;
-    grid-template-columns: auto 1fr;
-    align-items: center;
-    gap: var(--space-4);
-  }
-
-  .hero-portrait img {
-    width: 88px;
-    height: 88px;
-  }
-
-  .hero-portrait__note {
-    text-align: left;
   }
 
   .blog-sidebar {
